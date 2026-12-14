@@ -5,14 +5,8 @@ class Solution {
         for(int i=0;i<nums.length;i++)
         {
             s+=nums[i];
-            if(m<s)
-            {
-                m=s;
-            }
-            if(s<0)
-            {
-                s=0;
-            }
+            m=Math.max(m,s);
+            if(s<0)  s=0;
         }
         return m;
     }
