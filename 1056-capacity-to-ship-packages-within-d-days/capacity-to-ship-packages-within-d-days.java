@@ -1,44 +1,46 @@
 class Solution {
-    public int fun(int[] weights,int capacity,int n)
-    {
-        int days=1;
-        int load=0;;
-        for(int i=0;i<n;i++){
-            if(load+weights[i] > capacity){
-                days+=1;
-                load=weights[i];
+    public int shipWithinDays(int[] weights, int days) {
+       int r=0;
+       int l=0;
+       int ans=0;
+       for(int num:weights)
+       {
+        if(num>l)
+        {
+            l=num;
+        }
+        r+=num;
+       }
+       while(l<=r)
+        {
+            int m=l+(r-l)/2;
+            if(isPossible(m,weights,days))
+            {
+                ans=m;
+                r=m-1;
             }
             else
             {
-                load+=weights[i];
+                l=m+1;
             }
         }
-        return days;
+        return ans;
     }
-    public int shipWithinDays(int[] weights, int days) {
-        int n = weights.length;
-        int max=0;
-        int sum=0;
-        for(int i=0;i<n;i++){
-            max=Math.max(max,weights[i]);
-            sum+=weights[i];
-        }
-        int low=max;
-        int high=sum;
-        int ans=0;
-        while(low<=high)
-        {
-            int mid=low+(high-low)/2;
-            int func=fun(weights,mid,n);
-            if(func <= days)
+    boolean isPossible(int capacity,int[] weights,int days)
+    {
+        int d=1;
+        int weight=0;
+        for(int product:weights){
+            if(product+weight <= capacity)
             {
-                ans=mid;
-                high=mid-1;
+                weight+=product;
             }
-            else{
-                low=mid+1;
+            else
+            {
+                d++;
+                weight=product;
             }
         }
-        return  ans;
+        return d<=days;
     }
 }
