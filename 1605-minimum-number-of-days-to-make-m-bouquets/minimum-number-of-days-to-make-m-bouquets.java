@@ -1,53 +1,39 @@
 class Solution {
-    public boolean possible(int[] bloomDay,int day,int m,int k)
-    {
-        int n=bloomDay.length;
-        int cnt=0;
-        int NoOfBouquets=0;
-        for(int i=0;i<n;i++)
-        {
-            if(bloomDay[i] <= day)
-            {
-                cnt++;
-            }
-            else
-            {
-                NoOfBouquets += (cnt/k);
-                cnt=0;
-            }
-        }
-        NoOfBouquets += (cnt/k);
-        if(NoOfBouquets >= m)
-           return true;
-        else
-           return false;
-    }
     public int minDays(int[] bloomDay, int m, int k) {
-        int n=bloomDay.length;
-        int max=Integer.MIN_VALUE;
-        int min=Integer.MAX_VALUE;
-        for(int i=0;i<n;i++){
-            max=Math.max(max,bloomDay[i]);
-            min=Math.min(min,bloomDay[i]);
+       if((long)m*k > bloomDay.length) return -1;
+        int l=Integer.MAX_VALUE;
+        int r=0,ans=0;
+        for(int num:bloomDay){
+            r=Math.max(num,r);
+            l=Math.min(num,l);
         }
-        int low=min;
-        int high=max;
-        int ans=n;
-        if((long)m*k > n) return -1;
-        while(low <= high)
-        {
-            int mid=low+(high-low)/2;
-            boolean fun=possible(bloomDay,mid,m,k);
-            if(fun==true)
+        while(l<=r){
+            int mid=l+(r-l)/2;
+            if(isPossible(mid,bloomDay,k,m))
             {
                 ans=mid;
-                high=mid-1;
+                r=mid-1;
             }
             else
-            {
-                low=mid+1;
-            }
+            l=mid+1;
         }
         return ans;
     }
-}
+    boolean isPossible(int d,int[] arr,int k,int m){
+        int flower=0;
+        int bouq=0;
+        for(int floDay:arr){
+            if(floDay <= d){
+            flower++;
+                if(flower==k){
+                    bouq++;
+                    flower=0;
+                }
+            }
+            else
+            {
+                flower=0;
+            }
+        }
+    return bouq >= m;
+}}
