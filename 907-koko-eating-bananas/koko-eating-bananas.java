@@ -1,33 +1,33 @@
 class Solution {
-    public long fun(int[] piles,int mid,int n){
-        long totalhours=0;
-        for(int i=0;i <n;i++)
-        {
-            totalhours += (piles[i]+(long)mid-1 )/mid;
-        }
-        return totalhours;
-    }
     public int minEatingSpeed(int[] piles, int h) {
-        int max=Integer.MIN_VALUE;
-        int n=piles.length;
-        for(int i=0;i<n;i++)
-        {
-            max=Math.max(max,piles[i]);
-        }
-        int low=1;
-        int high=max;
-        while(low <= high){
-            int mid=low+(high-low)/2;
-            long totalhours=fun(piles,mid,n);
-            if(totalhours <= h)
+        int l=1;
+        int r=0;
+        int ans=0;
+        for(int n:piles)
+        r=Math.max(r,n);
+        int min=Integer.MAX_VALUE;
+        while(l<=r){
+            int m= l+(r-l)/2;
+            if(isPossible(piles,h,m))
             {
-                high=mid-1;
+                ans=m;
+                r=m-1;
             }
-            else
-            {
-                low=mid+1;
-            }
+            else 
+               l=m+1;
         }
-        return low;
+        return ans;
+    }
+    public boolean isPossible(int[]piles,int h,int m)
+    {   
+        long hr=0;
+         for(int ele:piles)
+             {
+                if(ele<m)
+                 hr++;
+                else
+                hr+=(long)Math.ceil((double)ele/m);
+             }
+             return hr <= h;
     }
 }
