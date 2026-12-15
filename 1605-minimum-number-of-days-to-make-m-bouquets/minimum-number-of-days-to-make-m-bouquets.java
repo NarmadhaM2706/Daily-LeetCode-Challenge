@@ -1,11 +1,11 @@
 class Solution {
     public int minDays(int[] bloomDay, int m, int k) {
        if((long)m*k > bloomDay.length) return -1;
-        int l=Integer.MAX_VALUE;
+        int l=1;
         int r=0,ans=0;
         for(int num:bloomDay){
             r=Math.max(num,r);
-            l=Math.min(num,l);
+           
         }
         while(l<=r){
             int mid=l+(r-l)/2;
