@@ -1,37 +1,26 @@
 class Solution {
-    public int fun(int[] nums,int mid,int n)
+    public int smallestDivisor(int[] nums, int threshold) {
+     int l=1;
+     int r=0,ans=0;
+     for(int num:nums) r=Math.max(num,r);
+     while(l<=r){
+        int m=l+(r-l)/2;
+        if(isPossible(m,nums,threshold))
+        {
+            ans=m;
+            r=m-1;
+        }
+        else
+         l=m+1;
+     }   
+     return ans;
+    }
+    boolean isPossible(int div,int[] nums,int threshold)
     {
         int sum=0;
-        for(int i=0;i<n;i++)
-        {
-            sum+=(nums[i]+mid-1)/mid;
+        for(int ele:nums){
+            sum+=Math.ceil((double)ele/div);
         }
-        return sum;
-    }
-    public int smallestDivisor(int[] nums, int threshold) {
-        int n=nums.length;
-        int max=0;
-        for(int i=0;i<n;i++)
-        {
-            max=Math.max(max,nums[i]);
-        }
-        int low=1;
-        int high=max;
-        int ans=0;
-        while(low <= high)
-        {
-            int mid=low+(high-low)/2;
-            int func=fun(nums,mid,n);
-            if(func <= threshold)
-            {
-                ans=mid;
-                high=mid-1;
-            }
-            else
-            {
-                low=mid+1;
-            }
-        }
-        return ans;
+        return sum <= threshold;
     }
 }
