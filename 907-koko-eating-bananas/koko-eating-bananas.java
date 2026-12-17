@@ -5,7 +5,7 @@ class Solution {
         int ans=0;
         for(int n:piles)
         r=Math.max(r,n);
-        int min=Integer.MAX_VALUE;
+        //int min=Integer.MAX_VALUE;
         while(l<=r){
             int m= l+(r-l)/2;
             if(isPossible(piles,h,m))
