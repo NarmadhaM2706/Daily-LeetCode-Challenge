@@ -30,9 +30,9 @@ public class Codec {
     }
     // Decodes your encoded data to tree.
     public TreeNode deserialize(String data) {
-        if(data.equals("")) return null;
-        Queue<TreeNode> q=new LinkedList<>();
         String[] arr= data.split(" ");
+        if(arr[0].equals("#") || data.equals("")) return null;
+        Queue<TreeNode> q=new LinkedList<>();
         TreeNode root=new TreeNode(Integer.parseInt(arr[0]));
         q.add(root);//whenever u add in tree ,add in q
         int i=1;
