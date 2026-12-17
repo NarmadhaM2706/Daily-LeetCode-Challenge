@@ -19,26 +19,8 @@ class Solution {
         {
             return 0;
         }
-        Queue<TreeNode> q= new LinkedList<>();
-        q.add(root);
-        int depth=0;
-        while(!q.isEmpty())
-        {
-            int s=q.size();
-            while(s-- !=0)
-            {
-                TreeNode p=q.poll();
-                if(p.left != null)
-                {
-                    q.add(p.left);
-                }
-                if(p.right != null)
-                {
-                    q.add(p.right);
-                }
-            }
-            depth++;
-        }
-        return depth;
+        int lh=maxDepth(root.left);
+        int rh=maxDepth(root.right);
+        return 1+Math.max(lh,rh);
     }
 }
