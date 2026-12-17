@@ -37,7 +37,7 @@ class Solution {
             return false;
 
       }
-        return q1.isEmpty() && q2.isEmpty();
+        return true;
 
     }
 }
