@@ -10,21 +10,14 @@
 
 class Solution {
     public TreeNode lowestCommonAncestor(TreeNode root, TreeNode p, TreeNode q) {
-        if(root == null) return null;
-        TreeNode temp=root;
-        while(temp != null){
-            if(temp.val>p.val && temp.val>q.val){
-                temp=temp.left;
-            }
-            else if(temp.val<p.val && temp.val<q.val){
-                temp=temp.right;
-            }
-            else
-            {
-                break;
-            }
-
-        }
-        return temp;
+        if(root == null || p== null || q==null)return null;
+        if(root == p || root==q) 
+        return root;
+       if(p.val < root.val && q.val > root.val || p.val > root.val && q.val < root.val)
+       return root;
+       if(p.val < root.val && q.val<root.val)
+       return lowestCommonAncestor(root.left,p,q);
+       else
+       return lowestCommonAncestor(root.right,p,q);
     }
 }
