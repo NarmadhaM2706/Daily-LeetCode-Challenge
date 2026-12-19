@@ -1,15 +1,12 @@
 class Solution {
-    int[] dp;
-    int help(int n)
-    {
-        if(n<=3) return n;
-        if(dp[n] != 0) return dp[n];
-        return dp[n]=help(n-1)+help(n-2);
-    }
-    public int climbStairs(int n)
-    {
-        
-       dp=new int[n+1];
-       return help(n);
+    public int climbStairs(int n) {
+        int[] dp= new int[n+1];
+     if(n<=3) return n;
+     dp[1]=1;dp[2]=2;dp[3]=3;
+     for(int i=4;i<=n;i++)
+     {
+        dp[i]=dp[i-1]+dp[i-2];
+     }
+     return dp[n];
     }
 }
